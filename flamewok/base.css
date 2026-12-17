@@ -1,0 +1,41 @@
+@font-face{font-family:Jua;src:url(fonts/jua.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lilita;src:url(fonts/lilita.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:root{font-size:1px;--ink:#3c1b18;--ivory:#fff1c9;--gold:#ffd477;--shade:#1d0b10;--wood:url(art/wood.webp);--street:url(art/market0.webp);
+  --trim:#c18149;--jade:#207d73;--button:#ae4021}
+body{margin:0;overflow:hidden;font:17rem/1.14 Lilita,Jua,system-ui,sans-serif;color:var(--ivory);background:#21111c;overscroll-behavior:none;-webkit-text-size-adjust:none}
+body:before{content:"";position:fixed;inset:-30px;background:linear-gradient(#1a07156e,#0d0711ba),var(--street) center/cover;filter:blur(18px)}
+@media (orientation:portrait) and (max-width:640px){body:before{display:none}}
+#screen{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
+#game{position:relative;width:390rem;isolation:isolate;overflow:hidden;box-shadow:0 0 90rem #120609,0 0 0 2rem #a66538;background:var(--wood) center/cover}
+#game[data-skin="1"]{--trim:#e7c077;--jade:#21678a}
+#game[data-skin="2"]{--trim:#f8d084;--jade:#843048}
+#stage,.view,#fx,#modal:not(:empty){position:absolute;inset:0}
+#game{overflow:clip}
+#fx{pointer-events:none;width:100%;height:100%;z-index:30}
+#toast{position:absolute;top:36%;left:50%;transform:translate(-50%,-12rem);max-width:96%;width:max-content;text-align:center;background:#230e12f0;border:1.5rem solid #efbb68;color:#ffedbd;padding:10rem 17rem;border-radius:16rem;z-index:40;pointer-events:none;opacity:0;font-size:16rem;transition:.17s ease-out;word-break:keep-all}
+#toast.up{opacity:1;transform:translate(-50%,0)}
+button{appearance:none;border:0;margin:0;background:none;cursor:pointer;font:inherit;color:inherit;padding:0;display:flex;align-items:center;justify-content:center;gap:5rem;flex:none;touch-action:manipulation;outline-offset:-3rem}
+button:disabled{cursor:default}
+button:focus-visible{outline:3rem solid #ffdf61}
+button:not(:disabled):active{scale:.96;filter:brightness(1.12)}
+img,svg{display:block;object-fit:contain;pointer-events:none;max-width:100%;max-height:100%}
+h1,h2,h3,p{margin:0;font:inherit;word-break:keep-all}
+b,strong{font-weight:normal;color:var(--gold)}
+i,em{font-style:normal}
+.ico{width:1.22em;height:1.22em;flex:none;vertical-align:middle;display:inline-block}
+.cash,.row{display:flex;align-items:center;gap:5rem}
+.cash{font-size:20rem;color:#ffdf86;white-space:nowrap}
+.cash .ico{width:22rem;height:22rem}
+.between{display:flex;align-items:center;justify-content:space-between}
+.big,.mini,.round{background:linear-gradient(#975133,#5e281d);border:2rem solid #2b1011;box-shadow:inset 0 1.5rem 0 #ffdd8c8c,inset 0 -3rem 0 #340b1559,0 2rem 1rem #0e06095e;color:#ffe8b1;text-shadow:0 1.5rem #3a1113;border-radius:12rem}
+.mini{font-size:15rem;padding:4rem 12rem 5rem;min-height:34rem}
+.round{width:38rem;height:38rem;border-radius:50%;font-size:18rem}
+.big{background:linear-gradient(#ff9734,#ff5a1e 48%,#e03917 52%,#e9491a);border:2.5rem solid #481411;border-radius:19rem;min-height:56rem;font-size:22rem;box-shadow:inset 0 0 0 1.6rem #ffb12b,inset 0 4rem 0 #ffda54,inset 0 -6rem 0 #ac2716,0 3rem 0 #190b0c,0 5rem 6rem #16080c88;color:#fff5ce;text-shadow:0 2rem #9c2713;padding:0 12rem 4rem}
+.teal{background:linear-gradient(#56cbb2,#24a594 48%,#168d80 52%,#158e80);border-color:#142529;box-shadow:inset 0 0 0 1.6rem #69dac0,inset 0 4rem 0 #a4edd1,inset 0 -6rem 0 #10645f,0 3rem 0 #130e11,0 5rem 6rem #16080c88;text-shadow:0 2rem #0f5350}
+.big:disabled,.mini:disabled{filter:saturate(.5) brightness(.73)}
+@keyframes appear{from{opacity:0;transform:translateY(10rem) scale(.96)}}
+@keyframes pop{0%{scale:.85}55%{scale:1.13}100%{scale:1}}
+@keyframes rise{0%{translate:0 14rem;scale:.6;opacity:0}40%{scale:1.12;opacity:1}100%{translate:0 -8rem}}
+@keyframes pulse{to{filter:brightness(1.25) drop-shadow(0 0 4rem #ffc73999)}}
+.calm *,.calm *:after,.calm *:before{animation:none!important;transition:none!important}
